@@ -1,1 +1,1 @@
-Welcome to the swarm wiki!
+Welcome to the SWARM wiki!
