@@ -1,1 +1,9 @@
 Welcome to the SWARM wiki!
+
+The objective of these pages is to provide our users with more documentation than provided in Swarm's manual. That wiki provides space to describe a typical workflow, to give command line examples, and to deal with specific cases such as compatibility with existing pipelines.
+
+Table of contents
+
+* [Preparing your sample](https://github.com/torognes/swarm/wiki/Preparation)
+* [Working with several samples](https://github.com/torognes/swarm/wiki/Several_samples) (dereplication, contingency table)
+* [Working with pipelines](https://github.com/torognes/swarm/wiki/Pipelines) (Mothur, QIIME, Uparse)
