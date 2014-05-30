@@ -65,4 +65,4 @@ awk 'BEGIN {FS = "[>_]"}
                printf "\t%d\n", amplicons[amplicon]
           }}' sample_*.fasta > contingency_table.csv
 ```
-That code is efficient enough to deal with 3 million unique amplicons in 10 samples in less than a minute. For extremely large studies, working with flat text files might become intractable (imagine a table with 130 million rows and 1,000 columns!). If you are in that situation, switching to (fast) relational database is probably your best option (e.g. [PostGreSQL](http://www.postgresql.org/)).
+That code is efficient enough to deal with 3 million unique amplicons in 10 samples in less than a minute. For extremely large studies, working with flat text files might become intractable (imagine a table with 130 million rows and 1,000 columns!). If you are in that situation, switching to (fast) relational database is probably your best option (e.g. [PostgreSQL](http://www.postgresql.org/)).
