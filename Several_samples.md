@@ -19,7 +19,7 @@ sed -e 's/\_/\n/2' > all_samples.fasta
 ```
 The operation is usually very fast (millions of amplicons dealt with per minute). For large projects, it is possible to reach the maximum amount of data `sort` can deal with in memory, in that case it is necessary to use the `--temporary-directory` option of `sort`. The use of `LC_ALL=C` speeds up all "text" operations (`sort`, `sed`, `grep`, etc.), but it assumes that your fasta files contain only ascii characters.
 
-### Produce a contingency table ###
+### Produce a contingency table for amplicons ###
 
 To keep track of the presence-absence (or number of occurrences) of each amplicon in each sample, you might want to build a _contingency table_. The following shell code will read the fasta files representing your samples and produce a tab-delimited table containing all the amplicons (rows) and  their occurrences in the different samples (columns). Tested with `GNU awk 4`.
 
@@ -63,6 +63,81 @@ awk 'BEGIN {FS = "[>_]"}
                    printf "\t%d", contingency[amplicon][samples[j]]
                }
                printf "\t%d\n", amplicons[amplicon]
-          }}' sample_*.fasta > contingency_table.csv
+          }}' sample_*.fasta > amplicon_contingency_table.csv
 ```
 That code is efficient enough to deal with 3 million unique amplicons in 10 samples in less than a minute. For extremely large studies, working with flat text files might become intractable (imagine a table with 130 million rows and 1,000 columns!). If you are in that situation, switching to (fast) relational database is probably your best option (e.g. [PostgreSQL](http://www.postgresql.org/)).
+
+### Perform the clustering ###
+
+If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with post-processing to eliminate the potential chained OTUs) on a
+quadricore CPU:
+
+```
+TMP=$(mktemp)
+./swarm -d 1 -t 4 amplicons.fasta > "${TMP}"
+python ../scripts/swarm_breaker.py -f amplicons.fasta \
+    -s "${TMP}" 2> amplicons.log > amplicons.swarms
+```
+
+### Produce a contingency table for OTUs ###
+
+It is interesting to identify the largest OTUs and to get basic informations on each OTU. Let's sort the OTUs produced by swarm by decreasing abundance:
+
+```
+awk 'BEGIN {FS = "[_ ]" ; OFS = "\t"}
+     {sum = 0
+      singletons = 0
+      for (i = 2; i <= NF; i = i+2) {
+          sum += $i
+          if ($i == 1) {
+              singletons += 1
+          }
+      }
+      print sum, NF/2, $1, $2, singletons
+     }' amplicons.swarms | \
+sort -k1,1nr -k2,2nr -k3,3d > amplicon.stats
+```
+
+The table obtained gives for each OTU the total abundance, the number of unique amplicons in the OTU, the name and the abundance of the most abundant amplicon in the OTU (i.e. the seed), and the number of low abundant amplicons (abundance = 1) in the OTU.
+
+Now that you have sorted OTUs, you can use that information with the amplicon contingency table to produce a new OTU contingency table. That table will indicate for each OTU (rows) the number of time elements of that OTU (i.e. amplicons) have been seen in each sample (columns).
+
+```
+STATS="amplicons.stats"
+SWARMS="amplicons.swarms"
+AMPLICON_TABLE="amplicon_contingency_table.csv"
+OTU_TABLE="OTU_contingency_table.csv"
+
+# Header
+echo -e "OTU\t$(head -n 1 "${AMPLICON_TABLE}")" > "${OTU_TABLE}"
+
+# Compute "per sample abundance" for each OTU
+awk -v SWARM="${SWARMS}" \
+    -v TABLE="${AMPLICON_TABLE}" \
+    'BEGIN {FS = " "
+            while ((getline < SWARM) > 0) {
+                swarms[$1] = $0
+            }
+            FS = "\t"
+            while ((getline < TABLE) > 0) {
+                table[$1] = $0
+            }
+           }
+
+     {# Parse the stat file (OTUs sorted by decreasing abundance)
+      seed = $3 "_" $4
+      n = split(swarms[seed], OTU, "[ _]")
+      for (i = 1; i < n; i = i + 2) {
+          s = split(table[OTU[i]], abundances, "\t")
+          for (j = 1; j < s; j++) {
+              samples[j] += abundances[j+1]
+          }
+      }
+      printf "%s\t%s", NR, $3
+      for (j = 1; j < s; j++) {
+          printf "\t%s", samples[j]
+      }
+     printf "\n"
+     delete samples
+     }' "${STATS}" >> "${OTU_TABLE}"
+```
