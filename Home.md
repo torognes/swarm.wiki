@@ -6,4 +6,4 @@ Table of contents
 
 * [Preparing your sample](https://github.com/torognes/swarm/wiki/Preparation)
 * [Working with several samples](https://github.com/torognes/swarm/wiki/Working with several samples) (dereplication, contingency table)
-* [Working with third-party pipelines](https://github.com/torognes/swarm/wiki/Pipelines) (Mothur, QIIME, Uparse)
+* [Working with third-party pipelines](https://github.com/torognes/swarm/wiki/Working with third-party pipelines) (Mothur, QIIME, Uparse)
