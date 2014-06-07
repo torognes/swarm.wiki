@@ -67,6 +67,12 @@ awk 'BEGIN {FS = "[>_]"}
 ```
 That code is efficient enough to deal with 3 million unique amplicons in 10 samples in less than a minute. For extremely large studies, working with flat text files might become intractable (imagine a table with 130 million rows and 1,000 columns!). If you are in that situation, switching to (fast) relational database is probably your best option (e.g. [PostgreSQL](http://www.postgresql.org/)).
 
+If the above code does not work for you (`GNU awk 4` is not installed everywhere), you can use the python script `amplicon_contingency_table.py` located in the folder `scripts`:
+
+```
+python amplicon_contingency_table.py samples_*.fasta > amplicons_table.csv
+```
+
 ### Perform the clustering ###
 
 If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with post-processing to eliminate the potential chained OTUs) on a
