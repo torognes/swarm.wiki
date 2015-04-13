@@ -9,3 +9,12 @@ Here is an example of command to drop sequences containing ambiguous nucleotides
 awk '{if (/^>/) {a = $0} else {if (/^[ACGT]*$/) {printf "%s\n%s\n", a, $0}}}' in.fas > out.fas
 ```
 assuming your fasta entries are on two lines (one line for the header, one line for the sequence).
+
+
+# When clustering with swarm, when is an appropriate time to check for chimeras?
+
+After clustering.
+
+As [pointed out](https://github.com/torognes/swarm/issues/43) by Colin Brislawn, Robert Edgar recommends [using uchime to remove chimeras after OTU picking with uparse](http://drive5.com/usearch/manual/uchime_ref.html). His recommendation is based, in part, on chimera removal heuristics built in to uparse. When using uclust, Robert Edgar recommended referenced-based chimera checking before OTU picking so that OTUs were not influenced by chimeras. When using swarm with default parameters or low *d* values (i.e. high-resolution clustering), chimeras and non-chimeras should form independent OTUs. It is therefore more interesting to perform the chimera detection on OTU representatives, as the dataset size reduction allows to perform both *de novo-* and reference-based approaches.
+
+An open question remains: can (similar) chimeras appear in independent PCR runs? In my own experience, it happens: the chimera formation process seems somewhat repeatable.
