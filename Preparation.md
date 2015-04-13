@@ -18,7 +18,7 @@ awk 'NR==1 {print ; next} {printf /^>/ ? "\n"$0"\n" : $1} END {printf "\n"}' amp
 <a name="dereplication"/>
 ### Dereplication ###
 
-To speed up the clustering process, strictly identical amplicons should be merged. This step is not mandatory, but it yields an abundance value for each amplicon. These abundance values are necessary to refine the OTUs produced by swarm (post-processing step temporarily performed by a python script). Dereplication is also an important time saver, especially for highly redundant high-throughput sequencing surveys.
+To speed up the clustering process, strictly identical amplicons should be merged. This step is not mandatory, but it yields an abundance value for each amplicon which is necessary to refine the OTUs produced by swarm. Dereplication is also an important time saver, especially for highly redundant high-throughput sequencing surveys.
 
 ```
 grep -v "^>" amplicons_linearized.fasta | \
@@ -37,13 +37,11 @@ sequences they represent are identical.
 
 ### Launch swarm ###
 
-If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with post-processing to eliminate the potential chained OTUs) on a
+If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with elimination of potential chained OTUs and secondary grafting of small OTUs) on a
 quadricore CPU:
 
 ```
-./swarm -d 1 -t 4 amplicons.fasta > amplicons.swarms
-python ../scripts/swarm_breaker.py -f amplicons.fasta \
-    -s amplicons.swarms 2> amplicons.log > amplicons.swarms2
+./swarm -d 1 -f -t 4 amplicons.fasta > amplicons.swarms
 ```
 
 See the user manual (man page and PDF) for details on **swarm**'s options and parameters.
