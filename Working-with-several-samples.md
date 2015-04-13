@@ -75,36 +75,16 @@ python amplicon_contingency_table.py samples_*.fasta > amplicons_table.csv
 
 ### Perform the clustering ###
 
-If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with post-processing to eliminate the potential chained OTUs) on a
+If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with elimination of potential chained OTUs and secondary grafting of small OTUs) on a
 quadricore CPU:
 
 ```
-TMP=$(mktemp)
-./swarm -d 1 -t 4 amplicons.fasta > "${TMP}"
-python ../scripts/swarm_breaker.py -f amplicons.fasta \
-    -s "${TMP}" 2> amplicons.log > amplicons.swarms
+./swarm -d 1 -f -t 4 amplicons.fasta -s amplicons.stats > amplicons.swarms
 ```
 
 ### Produce a contingency table for OTUs ###
 
-It is interesting to identify the largest OTUs and to get basic informations on each OTU. Let's sort the OTUs produced by swarm by decreasing abundance:
-
-```
-awk 'BEGIN {FS = "[_ ]" ; OFS = "\t"}
-     {sum = 0
-      singletons = 0
-      for (i = 2; i <= NF; i = i+2) {
-          sum += $i
-          if ($i == 1) {
-              singletons += 1
-          }
-      }
-      print sum, NF/2, $1, $2, singletons
-     }' amplicons.swarms | \
-sort -k1,1nr -k2,2nr -k3,3d > amplicon.stats
-```
-
-The table obtained gives for each OTU the total abundance, the number of unique amplicons in the OTU, the name and the abundance of the most abundant amplicon in the OTU (i.e. the seed), and the number of low abundant amplicons (abundance = 1) in the OTU.
+The "stats" table obtained gives for each OTU the total abundance, the number of unique amplicons in the OTU, the name and the abundance of the most abundant amplicon in the OTU (i.e. the seed), and the number of low abundant amplicons (abundance = 1) in the OTU.
 
 Now that you have sorted OTUs, you can use that information with the amplicon contingency table to produce a new OTU contingency table. That table will indicate for each OTU (rows) the number of time elements of that OTU (i.e. amplicons) have been seen in each sample (columns).
 
