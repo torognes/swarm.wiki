@@ -1,4 +1,4 @@
-# How to deal with ambiguous nucleotides?
+## How to deal with ambiguous nucleotides?
 
 Swarm is designed and optimized to work with four nucleotides: A, C, G, and T (or U). When working with `d= 1`. If your sequences contain ambiguous nucleotides (i.e. anything other than the expected four nucleotides), swarm will exit with an error message.
 
@@ -11,7 +11,7 @@ awk '{if (/^>/) {a = $0} else {if (/^[ACGT]*$/) {printf "%s\n%s\n", a, $0}}}' in
 assuming your fasta entries are on two lines (one line for the header, one line for the sequence).
 
 
-# When clustering with swarm, when is an appropriate time to check for chimeras?
+## When clustering with swarm, when is an appropriate time to check for chimeras?
 
 After clustering.
 
