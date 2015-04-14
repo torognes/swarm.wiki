@@ -6,7 +6,7 @@ The objective of these pages is to provide our users with more documentation tha
 
 * [Frequently Asked Questions](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions)
   * [How to deal with ambiguous nucleotides?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#how-to-deal-with-ambiguous-nucleotides)
-  * [When clustering with swarm, when is an appropriate time to check for chimeras?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#when-clustering-with-swarm-when-is-an-appropriate-time-to-check-for-chimeras)
+  * [When is an appropriate time to check for chimeras?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#when-clustering-with-swarm-when-is-an-appropriate-time-to-check-for-chimeras)
 * [Preparing your sample](https://github.com/torognes/swarm/wiki/Preparation)
 * [Working with several samples](https://github.com/torognes/swarm/wiki/Working with several samples) (dereplication, contingency tables)
 * [Working with third-party pipelines](https://github.com/torognes/swarm/wiki/Working with third-party pipelines) (Mothur, QIIME, Uparse)
