@@ -6,7 +6,7 @@ A) G*ACGCCG      GACGCCG
    .I....D.  or  .SSSS..
 B) GCACGC*G      GCACGCG
 ```
-When compared to sequence A, sequence B has an insertion and a deletion (`d = 2`). When the two indels are close-by (3 or 4 nucleotides), the pairwise alignment considers that it is less costly (i.e. "optimal") to consider that the two sequences have 4 mismatches (`d = 4`). The matchs/mismatches, gap opening and gap extension costs used in swarm are the same than in other pairwise alignment softwares. These parameters were established empirically and acknowledge the fact that gaps are less frequent than substitutions in natural sequences. This is also the case in sequences produced by Illumina: sequencing errors are dominantly substitutions, and insertions/deletions are far less frequent.
+When compared to sequence A, sequence B has an insertion and a deletion (`d = 2`). When the two indels are close-by (3 or 4 nucleotides), the pairwise alignment considers that it is less costly (i.e. "optimal") to consider that the two sequences have 4 mismatches (`d = 4`). The matchs/mismatches, gap opening and gap extension costs used in swarm are the same than in other pairwise alignment softwares. These parameters were established empirically and acknowledge the fact that indels are less frequent than substitutions in natural sequences. This is also the case in sequences produced by Illumina: sequencing errors are dominantly substitutions, and insertions/deletions are far less frequent.
 
 So, three or four mismatches are preferred over two (close-by) indels events in pairwise alignment. Is it a problem? and how to change that?
 
