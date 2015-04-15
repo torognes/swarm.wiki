@@ -1,4 +1,4 @@
-As pointed by Géraldine Pascale and Frédéric Escudié (from Inra Toulouse, France), when using *d* = 2 or greater *d* values, there are borderline cases where the number of differences `d` as identified by the pairwise alignment is not as expected.
+As pointed by Géraldine Pascal and Frédéric Escudié (from Inra Toulouse, France), when using *d* = 2 or greater *d* values, there are borderline cases where the number of differences `d` as identified by the pairwise alignment is not as expected.
 
 Here is an example (I = insertion, D = deletion, S = substitution):
 ```
