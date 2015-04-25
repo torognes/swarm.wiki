@@ -12,3 +12,4 @@ The objective of these pages is to provide our users with more documentation tha
 * [Working with third-party pipelines](https://github.com/torognes/swarm/wiki/Working with third-party pipelines) (Mothur, QIIME, Uparse)
 * [Working with very large datasets](https://github.com/torognes/swarm/wiki/Working-with-very-large-datasets-%28millions-of-unique-amplicons%29)
 * [Subtleties of pairwise alignments](https://github.com/torognes/swarm/wiki/Subtleties-of-pairwise-alignments)
+* [Swarm as a compression method](https://github.com/torognes/swarm/wiki/Swarm-as-a-compression-method)
