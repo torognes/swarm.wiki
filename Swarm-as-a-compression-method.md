@@ -33,7 +33,7 @@ awk -v FASTA="${MODIFIED_FASTA}" \
 bzip2 -9k "${REORDERED_FASTA}" &
 ```
 
-One the different datasets tested, a gain of 15-25% was observed
+One the different datasets tested, a gain of 15% for rRNA 18S V4 and 25% for rRNA 18S V9 was observed.
 The gain is comparable to the average gain of 28% described on FASTQ files by [Patro & Kingsford (2015)](http://bioinformatics.oxfordjournals.org/content/early/2015/04/23/bioinformatics.btv248).
 
-Swarm groups sequences by similarity, but OTUs are not ordered by similarity (swarm does not compute inter-OTU distances). Further compression gains might be obtained by ordering OTUs.
+Swarm groups sequences by similarity, but OTUs themselves are not ordered by similarity (swarm does not compute inter-OTU distances). Further compression gains might be obtained by ordering OTUs.
