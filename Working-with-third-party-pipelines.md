@@ -4,11 +4,10 @@ Several pipelines have been created to deal with amplicon-data: Mothur, QIIME, U
 
 That code block runs swarm and swarm post-processing with different _d_ values, and convert swarm's format into Mothur's format.
 
-```
+```sh
 FASTA="amplicons.fasta"
 SWARM=$(readlink -f ./swarm)
-CLUSTERS_1=$(mktemp)
-CLUSTERS_2=$(mktemp)
+CLUSTERS=$(mktemp)
 
 # Unique amplicons
 OTUs=$(grep -c "^>" "${FASTA}")
@@ -19,15 +18,12 @@ OTUs=$(grep -c "^>" "${FASTA}")
 # Test 20 d values
 for ((d=1 ; d<=20 ; d++)) ; do
     # First step
-    "${SWARM}" -d "${d}" "${FASTA}" > "${CLUSTERS_1}"
-    # Second step
-    python ../scripts/swarm_breaker.py -b "${SWARM}" -f "${FASTA}" \
-        -s "${CLUSTERS_1}" -d "${d}" > "${CLUSTERS_2}" 2> /dev/null
+    "${SWARM}" -d "${d}" "${FASTA}" > "${CLUSTERS}"
     # Convert to Mothur format
-    OTUs=$(wc -l < "${CLUSTERS_2}")
+    OTUs=$(wc -l < "${CLUSTERS}")
     (echo -ne "d${d}\t${OTUs}\t"
-        tr "\n" "\t" < "${CLUSTERS_2}" | tr " " ","
+        tr "\n" "\t" < "${CLUSTERS}" | tr " " ","
         echo) >> test.list
 done
-rm "${CLUSTERS_1}" "${CLUSTERS_2}"
+rm "${CLUSTERS}" "${CLUSTERS}"
 ```
