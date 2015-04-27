@@ -37,3 +37,5 @@ One the different datasets tested, a gain of 15% for rRNA 18S V4 and 25% for rRN
 The gain is comparable to the average gain of 28% described on FASTQ files by [Patro & Kingsford (2015)](http://bioinformatics.oxfordjournals.org/content/early/2015/04/23/bioinformatics.btv248).
 
 Swarm groups sequences by similarity, but OTUs themselves are not ordered by similarity (swarm does not compute inter-OTU distances). Further compression gains might be obtained by ordering OTUs.
+
+In my tests, reordering based on `usearch 8` clustering results (97% identity threshold) achieves higher compression levels than `swarm` (whatever sorting option is used). More tests are necessary to understand what happens here.
