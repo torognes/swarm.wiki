@@ -5,7 +5,7 @@ Swarm is designed and optimized to work with four nucleotides: A, C, G, and T (o
 Users can either arbitrary replace ambiguous nucleotides or completely remove sequences containing ambiguous nucleotides. The latter seems safer. Sequences with ambiguous nucleotides should normally be rare in high-throughput studies. Our experience with Roche 54, llumina HiSeq and Illumina MiSeq confirms that removing these sequences should have no noticeable impact on downstream analyses.
 
 Here is an example of command to drop sequences containing ambiguous nucleotides:
-```
+``` sh
 awk '{if (/^>/) {a = $0} else {if (/^[ACGT]*$/) {printf "%s\n%s\n", a, $0}}}' in.fas > out.fas
 ```
 assuming your fasta entries are on two lines (one line for the header, one line for the sequence).
