@@ -21,7 +21,12 @@ An open question remains: can (similar) chimeras appear in independent PCR runs?
 
 ## How to use the output of the --internal-structure option to produce network representations?
 
-It is possible to use the pairwise relationships found by swarm to build a network representation of an OTU. The folder `./scripts/` contains a python script `graph_plot.py` performing that task. The script requires the swarm results (i.e. the OTUs), the structure file and an OTU number (first OTU by default) to produce the plot. It also requires the python module `igraph` (http://igraph.org/python/) and python 2.7 (not tested with python 3). Note that network layout is slow and should only be applied to OTUs containing a few thousand amplicons or less. Alternatively, the `-d INTEGER` option allows users to discard low abundant amplicons, which greatly accelerates network drawing. Amplicons grafted with the `--fastidious` option will not be represented. See `python graph_plot.py -h` for some help.
+It is possible to use the pairwise relationships found by swarm to build a network representation of an OTU. The folder `./scripts/` contains a python script `graph_plot.py` performing that task. The script requires the swarm results (i.e. the OTUs), the structure file and an OTU number (first OTU by default) to produce the plot. It also requires the python module `igraph` (http://igraph.org/python/) and python 2.7 (not tested with python 3). Install or upgrade `igraph` as such:
+``` sh
+# as root
+pip install --upgrade python-igraph
+```
+Note that network layout is slow and should only be applied to OTUs containing a few thousand amplicons or less. Alternatively, the `-d INTEGER` option allows users to discard low abundant amplicons, which greatly accelerates network drawing. Amplicons grafted with the `--fastidious` option will not be represented. See `python graph_plot.py -h` for some help.
 
 Here is an example producing network visualizations for the 20 first OTUs:
 ``` sh
