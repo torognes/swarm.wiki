@@ -9,6 +9,7 @@ The objective of these pages is to provide our users with more documentation tha
   * [When is an appropriate time to check for chimeras?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#when-clustering-with-swarm-when-is-an-appropriate-time-to-check-for-chimeras)
   * [How to use the output of the --internal-structure option to produce network representations?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#how-to-use-the-output-of-the---internal-structure-option-to-produce-network-representations)
   * [Does swarm require sequences to all be of the same length?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#does-swarm-require-sequences-to-all-be-of-the-same-length-no)
+  * [Can swarm work on short/long sequences?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#can-swarm-work-on-shortlong-sequences-yes)
 * [Preparing your sample](https://github.com/torognes/swarm/wiki/Preparation)
 * [Working with several samples](https://github.com/torognes/swarm/wiki/Working with several samples) (dereplication, contingency tables)
 * [Working with third-party pipelines](https://github.com/torognes/swarm/wiki/Working with third-party pipelines) (Mothur, QIIME, Uparse)
