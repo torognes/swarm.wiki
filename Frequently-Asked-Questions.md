@@ -71,3 +71,7 @@ ACGTAACGT-
 You can see in the above example that the cost of the insertion in read 2 is double (one internal gap + one terminal gap). Fortunately, Illumina sequencing produces far less indels than substitutions. So that overestimation problem is minor.
 
 And, no, we will not modify swarm to neglect terminal gaps like other softwares do. Neglecting terminal gaps is similar in spirit to prefix clustering, and it is in my opinion a mistake in most situations (see [my rant on prefix clustering](https://github.com/torognes/swarm/wiki/advantages-of-swarm-over-prefix-clustering)).
+
+## Can swarm work on short/long sequences? Yes.
+
+Swarm has been successfully used to clusterize very short sequences (median 65 bp), where traditional 97%-global clustering failed. A user has also reported that swarm gives satisfying results on long PacBio sequences (up to 1.6 kb).
