@@ -75,3 +75,21 @@ And, no, we will not modify swarm to neglect terminal gaps like other softwares 
 ## Can swarm work on short/long sequences? Yes.
 
 Swarm has been successfully used to clusterize very short sequences (median 65 bp), where traditional 97%-global clustering failed. A user has also reported that swarm gives satisfying results on long PacBio sequences (up to 1.6 kb).
+
+## Swarm's scalability (speed, memory)?
+
+`swarm -f` is more than 150 times faster than `vsearch v2.0` (97%-threshold) on a dataset of 32.3 million reads (130-bp on average), for the same memory consumption (18.5 GB). Multithreaded computation on 8 cores, time is in seconds and memory in MB, computation was run three times:
+```
+ method  time (s)    memory 
+----------------------------
+ vsearch   475339  18667748 
+ swarm       1083   8681160 
+ swarmf      2987  18565840 
+ vsearch   475604  18658496 
+ swarm       1091   8681352 
+ swarmf      2978  18565896 
+ vsearch   476601  18664924 
+ swarm       1066   8681336 
+ swarmf      2984  18565804 
+----------------------------
+```
