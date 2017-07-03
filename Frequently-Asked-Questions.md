@@ -93,3 +93,16 @@ Swarm has been successfully used to clusterize very short sequences (median 65 b
  swarmf      2984  18565804 
 ----------------------------
 ```
+
+## How to remove abundance values from identifiers in output files?
+
+Abundance annotations are necessary for clustering with `swarm`, and for other operations such as *de novo* chimera detection with `uchime`. Nonetheless, if for some reason you need to remove abundance annotations (`_INT` or `;size=INT`), that can be done with a simple shell command (assuming you are using the `;size=INT` annotation):
+```sh
+sed -r 's/;size=[0-9]+;//g' in.swarm > out.swarm
+# or inplace
+sed -ir 's/;size=[0-9]+;//g' in.swarm
+```
+You can even pipe swarm's output and avoid a temporary file:
+```sh
+swarm | sed -r 's/;size=[0-9]+;//g' > in.swarm
+```
