@@ -12,7 +12,7 @@ The objective of these pages is to provide our users with more documentation tha
   * [Can swarm work on short/long sequences?](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#can-swarm-work-on-shortlong-sequences-yes)
   * [Swarm's scalability](https://github.com/torognes/swarm/wiki/Frequently-Asked-Questions#swarms-scalability-speed-memory)
 * [Preparing your sample](https://github.com/torognes/swarm/wiki/Preparation)
-* [Working with several samples](https://github.com/torognes/swarm/wiki/Working with several samples) (dereplication, contingency tables)
+* [Working with several samples](https://github.com/torognes/swarm/wiki/Working-with-several-samples) (dereplication, contingency tables)
 * [Working with third-party pipelines](https://github.com/torognes/swarm/wiki/Working with third-party pipelines) (Mothur, QIIME, Uparse)
 * [Working with very large datasets](https://github.com/torognes/swarm/wiki/Working-with-very-large-datasets-%28millions-of-unique-amplicons%29)
 * [Subtleties of pairwise alignments](https://github.com/torognes/swarm/wiki/Subtleties-of-pairwise-alignments)
