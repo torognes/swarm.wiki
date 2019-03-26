@@ -44,8 +44,9 @@ swarm -d 1 \
 GRAPH_PLOT="/path/to/script/graph_plot.py"
 SWARMS="${INPUT}.swarms"
 STRUCT="${INPUT}.struct"
+DROP=10  # do not draw sequences with n reads or less (use 0 to draw all)
 for i in {1..20} ; do
-    python "${GRAPH_PLOT}" -s "${SWARMS}" -i "${STRUCT}" -o ${i} -d 0
+    python "${GRAPH_PLOT}" -s "${SWARMS}" -i "${STRUCT}" -o ${i} -d ${DROP}
 done
 ```
 
