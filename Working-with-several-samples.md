@@ -23,7 +23,7 @@ The operation is usually very fast (millions of amplicons dealt with per minute)
 
 To keep track of the presence-absence (or number of occurrences) of each amplicon in each sample, you might want to build a _contingency table_. The following shell code will read the fasta files representing your samples and produce a tab-delimited table containing all the amplicons (rows) and  their occurrences in the different samples (columns). Tested with `GNU awk 4`.
 
-```
+```sh
 awk 'BEGIN {FS = "[>_]"}
 
      # Parse the sample files
@@ -69,7 +69,7 @@ That code is efficient enough to deal with 3 million unique amplicons in 10 samp
 
 If the above code does not work for you (`GNU awk 4` is not installed everywhere), you can use the python script `amplicon_contingency_table.py` located in the folder `scripts`:
 
-```
+```sh
 python amplicon_contingency_table.py samples_*.fasta > amplicons_table.csv
 ```
 
@@ -78,7 +78,7 @@ python amplicon_contingency_table.py samples_*.fasta > amplicons_table.csv
 If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with elimination of potential chained OTUs and secondary grafting of small OTUs) on a
 quadricore CPU:
 
-```
+```sh
 ./swarm -d 1 -f -t 4 amplicons.fasta -s amplicons.stats > amplicons.swarms
 ```
 
@@ -88,7 +88,7 @@ The "stats" table obtained gives for each OTU the total abundance, the number of
 
 Now that you have sorted OTUs, you can use that information with the amplicon contingency table to produce a new OTU contingency table. That table will indicate for each OTU (rows) the number of time elements of that OTU (i.e. amplicons) have been seen in each sample (columns).
 
-```
+```sh
 STATS="amplicons.stats"
 SWARMS="amplicons.swarms"
 AMPLICON_TABLE="amplicon_contingency_table.csv"
