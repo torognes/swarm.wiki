@@ -6,7 +6,7 @@ Most studies comprise more than one sample. When working with several amplicon s
 
 Let's assume that you have 10 samples (sample_1.fasta, sample_2.fasta, etc.), and each of them was dereplicated as explained here. The following block of shell code performs a dereplication at the study level (i.e. it merges all samples and updates the amplicon abundances accordingly). Please note that these are code examples; there are surely shorter, faster, or safer ways to encode the same logic.
 
-```
+```sh
 # Dereplicate the whole study
 export LC_ALL=C
 cat sample_*.fasta | \
