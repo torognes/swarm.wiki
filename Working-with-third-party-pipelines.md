@@ -10,8 +10,8 @@ SWARM=$(readlink -f ./swarm)
 CLUSTERS=$(mktemp)
 
 # Unique amplicons
-OTUs=$(grep -c "^>" "${FASTA}")
-(echo -ne "unique\t${OTUs}\t"
+clusters=$(grep -c "^>" "${FASTA}")
+(echo -ne "unique\t${clusters}\t"
     grep "^>" "${FASTA}" | tr -d ">" | tr "\n" "\t"
     echo) > test.list
 
@@ -20,8 +20,8 @@ for ((d=1 ; d<=20 ; d++)) ; do
     # First step
     "${SWARM}" -d "${d}" "${FASTA}" > "${CLUSTERS}"
     # Convert to Mothur format
-    OTUs=$(wc -l < "${CLUSTERS}")
-    (echo -ne "d${d}\t${OTUs}\t"
+    clusters=$(wc -l < "${CLUSTERS}")
+    (echo -ne "d${d}\t${clusters}\t"
         tr "\n" "\t" < "${CLUSTERS}" | tr " " ","
         echo) >> test.list
 done
