@@ -18,4 +18,4 @@ The objective of these pages is to provide our users with more documentation tha
 * [Subtleties of pairwise alignments](https://github.com/torognes/swarm/wiki/Subtleties-of-pairwise-alignments)
 * [Swarm as a compression method](https://github.com/torognes/swarm/wiki/Swarm-as-a-compression-method)
 * [Advantages of swarm over prefix clustering](https://github.com/torognes/swarm/wiki/advantages-of-swarm-over-prefix-clustering)
-* [Get fasta sequences for all amplicons in a given OTU](https://github.com/torognes/swarm/wiki/Get-fasta-sequences-for-all-amplicons-in-a-OTU)
+* [Get fasta sequences for all amplicons in a given cluster](https://github.com/torognes/swarm/wiki/Get-fasta-sequences-for-all-amplicons-in-a-cluster)
