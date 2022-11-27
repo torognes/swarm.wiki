@@ -15,20 +15,20 @@ assuming your fasta entries are on two lines (one line for the header, one line 
 
 After clustering.
 
-As [pointed out](https://github.com/torognes/swarm/issues/43) by Colin Brislawn, Robert Edgar recommends [using uchime to remove chimeras after OTU picking with uparse](http://drive5.com/usearch/manual/uchime_ref.html). His recommendation is based, in part, on chimera removal heuristics built in to uparse. When using uclust, Robert Edgar recommended referenced-based chimera checking before OTU picking so that OTUs were not influenced by chimeras. When using swarm with default parameters or low *d* values (i.e. high-resolution clustering), chimeras and non-chimeras should form independent OTUs. It is therefore more interesting to perform the chimera detection on OTU representatives, as the dataset size reduction allows to perform both *de novo-* and reference-based approaches.
+As [pointed out](https://github.com/torognes/swarm/issues/43) by Colin Brislawn, Robert Edgar recommends [using uchime to remove chimeras after cluster picking with uparse](http://drive5.com/usearch/manual/uchime_ref.html). His recommendation is based, in part, on chimera removal heuristics built in to uparse. When using uclust, Robert Edgar recommended referenced-based chimera checking before cluster picking so that clusters were not influenced by chimeras. When using swarm with default parameters or low *d* values (i.e. high-resolution clustering), chimeras and non-chimeras should form independent clusters. It is therefore more interesting to perform the chimera detection on cluster representatives, as the dataset size reduction allows to perform both *de novo-* and reference-based approaches.
 
 An open question remains: can (similar) chimeras appear in independent PCR runs? In my own experience, it happens: the chimera formation process seems somewhat repeatable.
 
 ## How to use the output of the --internal-structure option to produce network representations?
 
-It is possible to use the pairwise relationships found by swarm to build a network representation of an OTU. The folder `./scripts/` contains a python script `graph_plot.py` performing that task. The script requires the swarm results (i.e. the OTUs), the structure file and an OTU number (first OTU by default) to produce the plot. It also requires the python module `igraph` (http://igraph.org/python/) and python 2.7 (not tested with python 3). Install or upgrade `igraph` as such:
+It is possible to use the pairwise relationships found by swarm to build a network representation of an cluster. The folder `./scripts/` contains a python script `graph_plot.py` performing that task. The script requires the swarm results (i.e. the clusters), the structure file and an cluster number (first cluster by default) to produce the plot. It also requires the python module `igraph` (http://igraph.org/python/) and python 2.7 (not tested with python 3). Install or upgrade `igraph` as such:
 ``` sh
 # as root
 pip install --upgrade python-igraph
 ```
-Note that network layout is slow and should only be applied to OTUs containing a few thousand amplicons or less. Alternatively, the `-d INTEGER` option allows users to discard low abundant amplicons, which greatly accelerates network drawing. Amplicons grafted with the `--fastidious` option will not be represented. See `python graph_plot.py -h` for some help.
+Note that network layout is slow and should only be applied to clusters containing a few thousand amplicons or less. Alternatively, the `-d INTEGER` option allows users to discard low abundant amplicons, which greatly accelerates network drawing. Amplicons grafted with the `--fastidious` option will not be represented. See `python graph_plot.py -h` for some help.
 
-Here is an example producing network visualizations for the 20 first OTUs:
+Here is an example producing network visualizations for the 20 first clusters:
 ``` sh
 INPUT="amplicons"
 
@@ -40,13 +40,13 @@ swarm -d 1 \
       -o "${INPUT}.swarms" \
       "${INPUT}.fas"
 
-# Produce the plots for the top 20 OTUs
+# Produce the plots for the top 20 clusters
 GRAPH_PLOT="/path/to/script/graph_plot.py"
 SWARMS="${INPUT}.swarms"
 STRUCT="${INPUT}.struct"
 DROP=10  # do not draw sequences with n reads or less (use 0 to draw all)
 for i in {1..20} ; do
-    python "${GRAPH_PLOT}" -s "${SWARMS}" -i "${STRUCT}" -o ${i} -d ${DROP}
+    python "${GRAPH_PLOT}" -s "${SWARMS}" -i "${STRUCT}" -c ${i} -d ${DROP}
 done
 ```
 
