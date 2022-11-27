@@ -12,7 +12,7 @@ not discussed here.
 Amplicons written on two lines are easier to manipulate: one line for
 the fasta header, one line for the sequence (tested with GNU Awk 4).
 
-```
+```sh
 awk 'NR==1 {print ; next} {printf /^>/ ? "\n"$0"\n" : $1} END {printf "\n"}' amplicons.fasta > amplicons_linearized.fasta
 ```
 
@@ -21,7 +21,7 @@ awk 'NR==1 {print ; next} {printf /^>/ ? "\n"$0"\n" : $1} END {printf "\n"}' amp
 
 To speed up the clustering process, strictly identical amplicons should be merged. This step is not mandatory, but it yields an abundance value for each amplicon which is necessary to refine the clusters produced by swarm. Dereplication is also an important time saver, especially for highly redundant high-throughput sequencing surveys.
 
-```
+```sh
 grep -v "^>" amplicons_linearized.fasta | \
 grep -v [^ACGTacgt] | sort -d | uniq -c | \
 while read abundance sequence ; do
@@ -42,7 +42,7 @@ sequences they represent are identical.
 If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with elimination of potential chained clusters and secondary grafting of small clusters) on a
 quadricore CPU:
 
-```
+```sh
 ./swarm -d 1 -f -t 4 amplicons.fasta > amplicons.swarms
 ```
 
