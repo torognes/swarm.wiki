@@ -75,29 +75,29 @@ python amplicon_contingency_table.py samples_*.fasta > amplicons_table.csv
 
 ### Perform the clustering ###
 
-If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with elimination of potential chained OTUs and secondary grafting of small OTUs) on a
+If you want **swarm** to partition your dataset with the finest resolution (a local number of differences *d* = 1, with elimination of potential chained clusters and secondary grafting of small clusters) on a
 quadricore CPU:
 
 ```sh
 ./swarm -d 1 -f -t 4 amplicons.fasta -s amplicons.stats > amplicons.swarms
 ```
 
-### Produce a contingency table for OTUs ###
+### Produce a contingency table for clusters ###
 
-The "stats" table obtained gives for each OTU the total abundance, the number of unique amplicons in the OTU, the name and the abundance of the most abundant amplicon in the OTU (i.e. the seed), and the number of low abundant amplicons (abundance = 1) in the OTU.
+The "stats" table obtained gives for each cluster the total abundance, the number of unique amplicons in the cluster, the name and the abundance of the most abundant amplicon in the cluster (i.e. the seed), and the number of low abundant amplicons (abundance = 1) in the cluster.
 
-Now that you have sorted OTUs, you can use that information with the amplicon contingency table to produce a new OTU contingency table. That table will indicate for each OTU (rows) the number of time elements of that OTU (i.e. amplicons) have been seen in each sample (columns).
+Now that you have sorted clusters, you can use that information with the amplicon contingency table to produce a new cluster contingency table. That table will indicate for each cluster (rows) the number of time elements of that cluster (i.e. amplicons) have been seen in each sample (columns).
 
 ```sh
 STATS="amplicons.stats"
 SWARMS="amplicons.swarms"
 AMPLICON_TABLE="amplicon_contingency_table.csv"
-OTU_TABLE="OTU_contingency_table.csv"
+CLUSTER_TABLE="cluster_contingency_table.csv"
 
 # Header
-echo -e "OTU\t$(head -n 1 "${AMPLICON_TABLE}")" > "${OTU_TABLE}"
+echo -e "cluster\t$(head -n 1 "${AMPLICON_TABLE}")" > "${CLUSTER_TABLE}"
 
-# Compute "per sample abundance" for each OTU
+# Compute "per sample abundance" for each cluster
 awk -v SWARM="${SWARMS}" \
     -v TABLE="${AMPLICON_TABLE}" \
     'BEGIN {FS = " "
@@ -110,11 +110,11 @@ awk -v SWARM="${SWARMS}" \
             }
            }
 
-     {# Parse the stat file (OTUs sorted by decreasing abundance)
+     {# Parse the stat file (clusters sorted by decreasing abundance)
       seed = $3 "_" $4
-      n = split(swarms[seed], OTU, "[ _]")
+      n = split(swarms[seed], cluster, "[ _]")
       for (i = 1; i < n; i = i + 2) {
-          s = split(table[OTU[i]], abundances, "\t")
+          s = split(table[cluster[i]], abundances, "\t")
           for (j = 1; j < s; j++) {
               samples[j] += abundances[j+1]
           }
@@ -125,5 +125,5 @@ awk -v SWARM="${SWARMS}" \
       }
      printf "\n"
      delete samples
-     }' "${STATS}" >> "${OTU_TABLE}"
+     }' "${STATS}" >> "${CLUSTER_TABLE}"
 ```
