@@ -9,7 +9,7 @@ With default settings the number of bits to set is 6 (`floor(16 * 4 / 10)`). Wou
 Let's find out!
 
 experimental design:
-- three different datasets (18S V4, 18S V9, 16S V3V4) with the same number of nucleotides but different number of sequences,
+- three different datasets (18S V4, 18S V9, 16S V3V4) with the same number of nucleotides but different lengths and number of sequences,
 - two compilers (gcc and clang),
 - test all conditions (all possible number of bits set, for all possible bit numbers),
 - number of conditions = 2 + 3 + ... + 64 = 2,016
