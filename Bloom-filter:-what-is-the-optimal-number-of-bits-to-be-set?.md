@@ -4,11 +4,14 @@ That internal parameter applies when using the `--fastidious` option.
 
 > The fraction of bits to set in the Bloom filter could also be determined experimentally on some typical datasets. It only influences the performance (speed) of the algorithm, not the results. It might be that 0.4 is better than 0.693 in practice.
 
+> The Bloom filter code divides the whole memory area (the bitmap) into 64-bit values. It uses pseudo-random 64-bit patterns with k bits set to indicate the presence of certain sequences (1,024 patterns in bloompat vs 65,536 patterns in bloomflex). The hash of each sequence is used to select a pattern and a region of the bitmap. The optimal values for both k and the number of patterns could be investigated.
+
 With default settings the number of bits to set is 6 (`floor(16 * 4 / 10)`). Would swarm be faster if a different number of bits was set?
 
 Let's find out!
 
 experimental design:
+- test both d = 1 and fastidious,
 - three different datasets (18S V4, 18S V9, 16S V3V4) with the same number of nucleotides but different lengths and number of sequences,
 - two compilers (gcc and clang),
 - test all conditions (all possible number of bits set, for all possible bit numbers),
